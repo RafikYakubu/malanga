@@ -6,8 +6,9 @@
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-navy: #102B55;
+  --color-brand-red: #E31B23;
+  --color-charcoal: #252B35;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
