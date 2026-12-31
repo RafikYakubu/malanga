@@ -14,19 +14,19 @@ const links = [
 const socials = [
   {
     label: "Facebook",
-    href: "https://www.facebook.com/malanga1companyltd",
+    href: "https://www.facebook.com/profile.php?id=61587265145984",
     icon: FaFacebookF,
     color: "text-[#1877F2]",
   },
   {
     label: "Instagram",
-    href: "https://www.instagram.com/malanga1companyltd",
+    href: "https://www.instagram.com/malanga1ltd/",
     icon: FaInstagram,
     color: "text-[#E4405F]",
   },
   {
     label: "TikTok",
-    href: "https://www.tiktok.com/@malanga1companyltd",
+    href: "https://www.tiktok.com/@hajjmalanga1",
     icon: FaTiktok,
     color: "text-black",
   },

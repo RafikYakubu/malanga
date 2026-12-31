@@ -21,8 +21,8 @@ export default function Header() {
   const pathname = usePathname();
 
   return (
-    <header className="relative border-b border-navy/10 bg-white">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3">
+    <header className="sticky top-0 z-40 border-b border-navy/10 bg-white">
+      <div className="mx-auto flex h-20 max-w-6xl items-center justify-between px-6">
         <Link href="/" onClick={() => setOpen(false)}>
           <Image
             src="/images/malanga-logo.png"
