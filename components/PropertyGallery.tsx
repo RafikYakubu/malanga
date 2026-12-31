@@ -49,6 +49,14 @@ export default function PropertyGallery({ photos }: { photos: Photo[] }) {
     };
   }, [openIndex, close, prev, next]);
 
+  // Keep the current thumbnail in view inside the viewer
+  useEffect(() => {
+    if (openIndex === null) return;
+    document
+      .getElementById(`viewer-thumb-${openIndex}`)
+      ?.scrollIntoView({ inline: "center", block: "nearest" });
+  }, [openIndex]);
+
   if (photos.length === 0) {
     return (
       <div className="flex aspect-[16/9] items-center justify-center rounded border border-dashed border-navy/30 bg-navy/5 text-navy/60">
@@ -117,6 +125,29 @@ export default function PropertyGallery({ photos }: { photos: Photo[] }) {
         )}
       </div>
 
+      {/* Thumbnail strip with every photo */}
+      {photos.length > 1 && (
+        <div className="mt-2 flex gap-2 overflow-x-auto pb-2 md:hidden">
+          {photos.map((photo, i) => (
+            <button
+              key={photo.src}
+              type="button"
+              onClick={() => setOpenIndex(i)}
+              aria-label={`Open photo ${i + 1} of ${photos.length}`}
+              className="relative aspect-[4/3] w-24 shrink-0 overflow-hidden rounded sm:w-28"
+            >
+              <Image
+                src={photo.src}
+                alt=""
+                fill
+                sizes="112px"
+                className="object-cover hover:opacity-80"
+              />
+            </button>
+          ))}
+        </div>
+      )}
+
       {/* Full-screen viewer */}
       {openIndex !== null && (
         <div
@@ -139,7 +170,7 @@ export default function PropertyGallery({ photos }: { photos: Photo[] }) {
             </button>
           </div>
 
-          <div className="relative flex-1">
+          <div className="relative min-h-0 flex-1">
             <Image
               key={photos[openIndex].src}
               src={photos[openIndex].src}
@@ -170,6 +201,35 @@ export default function PropertyGallery({ photos }: { photos: Photo[] }) {
               </>
             )}
           </div>
+
+          {/* Viewer thumbnails */}
+          {photos.length > 1 && (
+            <div className="flex gap-2 overflow-x-auto px-4 py-3">
+              {photos.map((photo, i) => (
+                <button
+                  key={photo.src}
+                  id={`viewer-thumb-${i}`}
+                  type="button"
+                  onClick={() => setOpenIndex(i)}
+                  aria-label={`Show photo ${i + 1} of ${photos.length}`}
+                  aria-current={i === openIndex}
+                  className={`relative aspect-[4/3] w-20 shrink-0 overflow-hidden rounded border-2 ${
+                    i === openIndex
+                      ? "border-white"
+                      : "border-transparent opacity-60 hover:opacity-100"
+                  }`}
+                >
+                  <Image
+                    src={photo.src}
+                    alt=""
+                    fill
+                    sizes="80px"
+                    className="object-cover"
+                  />
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       )}
     </>
