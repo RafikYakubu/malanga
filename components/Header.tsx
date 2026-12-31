@@ -7,10 +7,10 @@ import { Menu, X, ArrowRight, Phone } from "lucide-react";
 import { usePathname } from "next/navigation";
 
 const links = [
-  { href: "/services", label: "Services" },
-  { href: "/projects", label: "Projects" },
-  { href: "/properties", label: "Properties" },
   { href: "/about", label: "About" },
+  { href: "/services", label: "Services" },
+  { href: "/properties", label: "Properties" },
+  { href: "/projects", label: "Projects" },
 ];
 
 const whatsapp = "https://wa.me/233534007070";
