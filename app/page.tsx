@@ -1,11 +1,11 @@
-import Image from "next/image";
+import AboutPage from "./about/page";
+
+export const metadata = {
+  title: "Malanga 1 Company Limited | Land, homes and construction in Tamale",
+  description:
+    "Malanga 1 builds and develops property, sells verified land and homes, and supplies construction materials in Tamale, Ghana.",
+};
 
 export default function Home() {
-  return (
-    <main className="min-h-screen bg-navy p-10 text-white">
-      <h1 className="font-serif text-4xl font-bold">Malanga 1</h1>
-      <p className="mt-3">Verified plots and quality homes in Tamale.</p>
-      <button className="mt-6 rounded bg-brand-red px-5 py-3">Test button</button>
-    </main>
-  );
+  return <AboutPage />;
 }

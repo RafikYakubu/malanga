@@ -36,16 +36,26 @@ export default function Header() {
 
         {/* Desktop nav */}
         <nav className="hidden items-center gap-8 md:flex">
-          {links.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="font-medium text-navy hover:text-brand-red"
-            >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
+  {links.map((link) => {
+    const active =
+      pathname === link.href || pathname.startsWith(`${link.href}/`);
+
+    return (
+      <Link
+        key={link.href}
+        href={link.href}
+        aria-current={active ? "page" : undefined}
+        className={`border-b-2 py-1 font-medium text-navy ${
+          active
+            ? "border-brand-red"
+            : "border-transparent hover:border-navy/30"
+        }`}
+      >
+        {link.label}
+      </Link>
+    );
+  })}
+</nav>
 
         {/* Desktop button */}
         <a
